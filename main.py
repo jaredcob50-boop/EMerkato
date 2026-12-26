@@ -112,6 +112,7 @@ def get_db():
 
 
 def init_db():
+    os.makedirs(os.path.dirname(DB_FILE) or ".", exist_ok=True)
     with get_db() as conn:
         cursor = conn.cursor()
         cursor.execute("""
